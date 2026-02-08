@@ -565,3 +565,100 @@ This project is created for the InfinityBit Project Round assignment.
 **Submission Date**: February 9, 2026  
 **Project**: AirAware - Location-based AQI Service  
 **Framework**: FastAPI
+
+
+Perfect! Since you want to **add Docker Compose run instructions at the end**, here’s a polished section you can append to your Markdown so your submission has a complete “how to run the project” guide:
+
+---
+
+````markdown
+## 🐳 Running the Project with Docker Compose
+
+You can start both the backend and frontend together using Docker Compose. This method ensures all services run in containers without manual setup.
+
+### 1️⃣ Prerequisites
+
+- Docker (Engine or Desktop)
+- Docker Compose
+- Optional: git if cloning the repository
+
+Verify installation:
+
+```bash
+docker --version
+docker-compose --version
+````
+
+---
+
+### 2️⃣ Start the Full Stack
+
+From the project root (where `docker-compose.yml` is located), run:
+
+```bash
+docker-compose up --build
+```
+
+This will:
+
+1. Build the backend container (`airaware-backend`)
+2. Build the frontend container (`airaware-frontend`)
+3. Start both services
+
+---
+
+### 3️⃣ Access the Applications
+
+* **Backend API (FastAPI)**: [http://localhost:8000](http://localhost:8000)
+
+  * Swagger UI: [http://localhost:8000/docs](http://localhost:8000/docs)
+  * Health Check: [http://localhost:8000/health](http://localhost:8000/health)
+
+* **Frontend**: [http://localhost:3000](http://localhost:3000)
+
+Port mapping in `docker-compose.yml`:
+
+```
+backend: 8000:8000
+frontend: 3000:80
+```
+
+---
+
+### 4️⃣ Run in Background (Optional)
+
+```bash
+docker-compose up -d --build
+```
+
+* View logs:
+
+```bash
+docker-compose logs -f
+```
+
+* Stop services:
+
+```bash
+docker-compose down
+```
+
+---
+
+### 5️⃣ Rebuild Specific Services (Optional)
+
+```bash
+docker-compose up -d --build backend
+docker-compose up -d --build frontend
+```
+
+> Use this if you only changed backend or frontend code.
+
+---
+
+### ✅ Summary
+
+* Docker Compose builds and runs both backend and frontend automatically.
+* Backend is accessible on port 8000, frontend on 3000.
+* Rebuilding with `--build` ensures code changes are applied.
+* `docker-compose down` stops all containers cleanly.
